@@ -16,6 +16,7 @@ Versión para Android de [Calefacción Netatmo](https://github.com/baltamir1978/
 - Horarios: activar, crear, duplicar, renombrar y borrar; vista semanal y editor de temperaturas.
 - Pilas de termostatos y válvulas, y gráficas de uso (temperatura y horas de caldera).
 - **Avisos** de pilas bajas y termostato sin conexión.
+- **Widgets**: Estado (cada casa con su temperatura; naranja cuando la caldera calienta) y «Tengo frío».
 - **«Tengo frío»**: +1 °C sobre la temperatura actual durante 2 horas, sin abrir la app, desde un
   widget, un mosaico de Ajustes rápidos o un acceso directo. Con varias casas, nunca elige sola.
 - **Comparte la sesión de Netatmo con [Tiempo ES](https://github.com/baltamir1978/TiempoDroid)**,
@@ -24,6 +25,7 @@ Versión para Android de [Calefacción Netatmo](https://github.com/baltamir1978/
   Tiempo ES firmada con su clave.
 - **La sesión aguanta los fallos pasajeros de Netatmo**: sólo se cierra si Netatmo dice que ya no
   vale (`invalid_grant`), no por un error 500 o un límite de peticiones.
+- **Modo escritorio** (pantallas grandes, ventanas y plegables): riel de navegación y contenido centrado, sin recrearse al cambiar el tamaño de la ventana.
 - Español, inglés y francés.
 
 ## Puesta en marcha
