@@ -91,14 +91,17 @@ por su cuenta; si no hay una configurada, pide que se elija. Con una sola casa, 
 | Swift Charts | Vico |
 | String Catalogs | `strings.xml` por idioma |
 
-## Netatmo va a limitar las consultas (correo del 5-nov-2026)
+## Límites de Netatmo (desde el 1-mar-2027)
 
-Netatmo anuncia **webhooks** y, **desde el 1-mar-2027, límites más bajos para las integraciones
-que consultan periódicamente** (polling). Los webhooks necesitan un servidor con HTTPS público
-que reciba los eventos: **el móvil no puede recibirlos**. Esta app hace pocas consultas: al abrirla
-(y como mucho cada 2 min al volver), al tocar algo, y los avisos una vez por hora. Si los límites
-nuevos no dan, la salida es un servidor en casa que reciba los webhooks y avise al móvil (ntfy o
-UnifiedPush, que funcionan sin Google Play). Decidir con Bruno cuando se publiquen los límites.
+Netatmo baja el límite de **500 a 100 llamadas por usuario y hora** (correo del 1-dic-2026; el
+del 5-nov-2026 sólo lo anunciaba, con webhooks que el móvil no puede recibir). **El cupo es el de
+esta app y lo comparte TiempoDroid**, que llama con la sesión que le da el proveedor de Calefacción.
+Cuenta hecha el 1-dic-2026 (con 2-3 casas): ~5 por hora sin tocar nada (los avisos, una vez por
+hora: `homesdata` + un `homestatus` por casa, y el widget de Tiempo) y ~55-70 en una hora de mucho
+uso (abrir, 4; volver tras más de 2 min, 3; cada cambio, 4, porque +/− se agrupa en 0,9 s; más lo
+de Tiempo). Cabe, y Bruno lo dio por cerrado. Si aparecen 429, lo primero es alargar los 2 min de
+`refreshIfStale`; el último recurso, el Home Assistant de `plex` (otro cupo: entra con la aplicación
+de Home Assistant Cloud) en lugar de un servidor propio.
 
 ## Trampas
 
